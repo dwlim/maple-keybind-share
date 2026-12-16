@@ -15,6 +15,14 @@ const keyboard = document.querySelector('#keyboard');
 const status = document.querySelector('#layout-status');
 const preview = document.querySelector('#share-preview');
 const toast = document.querySelector('#toast');
+const slotGrid = document.querySelector('.slot-grid');
+for (let i = 0; i < 48; i += 1) {
+  const slot = document.createElement('button');
+  slot.type = 'button';
+  slot.className = 'slot';
+  slot.textContent = i === 27 ? 'GUILD' : i === 31 ? 'MUTE' : '';
+  slotGrid.append(slot);
+}
 const defaultBindings = rows.flat().map(([key, label]) => ({ key, label }));
 let bindings = loadLayout();
 

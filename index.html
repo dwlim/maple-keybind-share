@@ -8,39 +8,40 @@
 </head>
 <body>
   <main class="app-shell">
-    <header class="site-header">
-      <div>
-        <p class="eyebrow">KEYBINDS</p>
-        <h1>Share your setup.</h1>
-        <p class="subtitle">A simple way to save and share your keyboard layout.</p>
+    <section class="game-window" aria-label="Keybind editor">
+      <div class="window-titlebar">
+        <div><span class="window-icon">K</span><strong>KEY BINDINGS</strong></div>
+        <button class="close-button" type="button" aria-label="Close">×</button>
       </div>
-      <button class="primary-button" id="share-button" type="button">Share layout</button>
-    </header>
-
-    <section class="workspace" aria-label="Keybind editor">
-      <div class="toolbar">
-        <div class="toolbar-copy">
-          <span class="status-dot"></span>
-          <span id="layout-status">Default layout</span>
+      <nav class="tabs" aria-label="Binding categories">
+        <button class="tab active" type="button">Keyboard/Mouse</button>
+        <button class="tab" type="button">Controller</button>
+      </nav>
+      <div class="window-body">
+        <div class="preset-row">
+          <span>Preset:</span>
+          <button class="preset active" type="button">1</button>
+          <button class="preset" type="button">2</button>
+          <button class="preset" type="button">3</button>
+          <button class="quick-button" id="share-button" type="button">SHARE LAYOUT</button>
+          <span class="layout-status" id="layout-status">Default layout</span>
         </div>
-        <button class="text-button" id="reset-button" type="button">Reset defaults</button>
-      </div>
-
-      <div class="keyboard-card">
-        <div class="keyboard-label">Keyboard / Mouse</div>
-        <div class="keyboard" id="keyboard" aria-label="Editable keyboard layout"></div>
-        <p class="hint">Click any key to change its label. Your layout is saved in this browser automatically.</p>
-      </div>
-
-      <section class="notes-card">
-        <div>
-          <p class="section-kicker">SHAREABLE LAYOUT</p>
-          <h2>Make it yours</h2>
-          <p>Use the default controls as a starting point, then share the finished layout with your party or guild.</p>
+        <div class="keyboard-card">
+          <div class="keyboard-label">Keyboard / Mouse</div>
+          <div class="keyboard" id="keyboard" aria-label="Editable keyboard layout"></div>
+          <p class="hint">Click any key to change its label.</p>
         </div>
-        <div class="share-preview" id="share-preview">This layout is ready to share.</div>
-      </section>
+        <div class="slot-grid" aria-label="Additional binding slots"></div>
+        <div class="bottom-row">
+          <button class="utility-button" id="reset-button" type="button">DEFAULT</button>
+          <button class="utility-button" type="button">CLEAR ALL</button>
+          <span class="share-preview" id="share-preview">Your layout is ready to share.</span>
+          <button class="confirm-button" type="button">CONFIRM</button>
+          <button class="cancel-button" type="button">CANCEL</button>
+        </div>
+      </div>
     </section>
+    <p class="page-note">Edit a key, then share the layout with your party or guild.</p>
 
     <footer>Keybinds MVP <span>•</span> Built for easy sharing</footer>
   </main>
