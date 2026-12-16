@@ -1,0 +1,85 @@
+const STORAGE_KEY = 'keybinds-layout-v1';
+
+const rows = [
+  [
+    ['ESC', 'Menu', 'special', 1], ['F1', 'Help', '', 1], ['F2', 'Character', '', 1], ['F3', 'Stats', '', 1], ['F4', 'Skills', '', 1], ['F5', 'Inventory', '', 1], ['F6', 'Quest', '', 1], ['F7', 'Map', '', 1], ['F8', 'Cash shop', '', 1], ['F9', 'Shout', '', 1], ['F10', 'Tube mode', '', 1], ['F11', '', '', 1], ['F12', '', '', 1],
+  ],
+  [['`', '', 'special', 1], ['1', '', '', 1], ['2', '', '', 1], ['3', '', '', 1], ['4', '', '', 1], ['5', '', '', 1], ['6', '', '', 1], ['7', '', '', 1], ['8', 'Buddy', '', 1], ['9', 'Party', '', 1], ['0', 'To all', '', 1], ['-', '', '', 1], ['=', '', '', 1], ['Backspace', '', 'special wide-2', 2]],
+  [['Tab', '', 'special wide-2', 2], ['Q', 'Move left', '', 1], ['W', 'Move up', '', 1], ['E', '', '', 1], ['R', '', '', 1], ['T', '', '', 1], ['Y', 'Abilities', '', 1], ['U', 'Equip item', '', 1], ['I', 'Item', '', 1], ['O', 'Buddy', '', 1], ['P', 'Party', '', 1], ['[', 'Map', '', 1], [']', 'Quick slot', '', 1], ['\\', 'Set', '', 1]],
+  [['Caps', '', 'special wide-2', 2], ['A', 'Move left', '', 1], ['S', 'Move down', '', 1], ['D', 'Move right', '', 1], ['F', 'NPC', '', 1], ['G', '', '', 1], ['H', 'Whispers', '', 1], ['J', 'Quest', '', 1], ['K', 'Buddy', '', 1], ['L', 'Crafting', '', 1], [';', 'Mail', '', 1], ["'", 'Chat+', '', 1], ['Enter', '', 'special wide-2', 2]],
+  [['Shift', '', 'special wide-3', 3], ['Z', 'Pick up', '', 1], ['X', 'Sit', '', 1], ['C', '', '', 1], ['V', '', '', 1], ['B', '', '', 1], ['N', 'World map', '', 1], ['M', 'World map', '', 1], [',', '', '', 1], ['.', '', '', 1], ['/', '', '', 1], ['Shift', '', 'special wide-3', 3]],
+  [['Ctrl', 'Attack', 'special wide-2', 2], ['Win', '', 'special', 1], ['Alt', '', 'special wide-2', 2], ['Space', 'Jump', 'special wide-5', 5], ['Alt', '', 'special wide-2', 2], ['Ctrl', 'Attack', 'special wide-2', 2]],
+];
+
+const keyboard = document.querySelector('#keyboard');
+const status = document.querySelector('#layout-status');
+const preview = document.querySelector('#share-preview');
+const toast = document.querySelector('#toast');
+const defaultBindings = rows.flat().map(([key, label]) => ({ key, label }));
+let bindings = loadLayout();
+
+function loadLayout() {
+  try {
+    const encoded = new URLSearchParams(location.search).get('layout');
+    if (encoded) return JSON.parse(decodeURIComponent(atob(encoded)));
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch { /* Fall back to defaults when a link or saved value is invalid. */ }
+  return defaultBindings.map(item => ({ ...item }));
+}
+
+function render() {
+  keyboard.replaceChildren();
+  let bindingIndex = 0;
+  rows.forEach(row => row.forEach(([key, originalLabel, classes, span]) => {
+    const binding = bindings[bindingIndex++] || { key, label: originalLabel };
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `key ${classes}`;
+    button.dataset.index = bindingIndex - 1;
+    button.innerHTML = `<span class="key-name">${escapeHtml(key)}</span><span class="key-label">${escapeHtml(binding.label || '')}</span>`;
+    if (binding.label) button.classList.add('has-binding');
+    button.addEventListener('click', () => editBinding(button.dataset.index));
+    keyboard.append(button);
+  }));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(bindings));
+  status.textContent = new URLSearchParams(location.search).has('layout') ? 'Shared layout' : 'Default layout';
+}
+
+function editBinding(index) {
+  const current = bindings[index]?.label || '';
+  const next = window.prompt(`Label for ${bindings[index].key} (leave blank to clear)`, current);
+  if (next === null) return;
+  bindings[index].label = next.trim().slice(0, 28);
+  render();
+  preview.textContent = 'Unsaved changes are stored in this browser.';
+}
+
+function share() {
+  const encoded = btoa(encodeURIComponent(JSON.stringify(bindings)));
+  const url = `${location.origin}${location.pathname}?layout=${encoded}`;
+  const copy = navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject(new Error('Clipboard unavailable'));
+  copy.then(() => showToast('Share link copied')).catch(() => {
+    window.prompt('Copy your share link:', url);
+  });
+  preview.textContent = 'Share link copied to your clipboard.';
+}
+
+function reset() {
+  bindings = defaultBindings.map(item => ({ ...item }));
+  history.replaceState(null, '', location.pathname);
+  render();
+  preview.textContent = 'Back to the default layout.';
+  showToast('Defaults restored');
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]); }
+
+document.querySelector('#share-button').addEventListener('click', share);
+document.querySelector('#reset-button').addEventListener('click', reset);
+render();

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keybinds — share your setup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">KEYBINDS</p>
+        <h1>Share your setup.</h1>
+        <p class="subtitle">A simple way to save and share your keyboard layout.</p>
+      </div>
+      <button class="primary-button" id="share-button" type="button">Share layout</button>
+    </header>
+
+    <section class="workspace" aria-label="Keybind editor">
+      <div class="toolbar">
+        <div class="toolbar-copy">
+          <span class="status-dot"></span>
+          <span id="layout-status">Default layout</span>
+        </div>
+        <button class="text-button" id="reset-button" type="button">Reset defaults</button>
+      </div>
+
+      <div class="keyboard-card">
+        <div class="keyboard-label">Keyboard / Mouse</div>
+        <div class="keyboard" id="keyboard" aria-label="Editable keyboard layout"></div>
+        <p class="hint">Click any key to change its label. Your layout is saved in this browser automatically.</p>
+      </div>
+
+      <section class="notes-card">
+        <div>
+          <p class="section-kicker">SHAREABLE LAYOUT</p>
+          <h2>Make it yours</h2>
+          <p>Use the default controls as a starting point, then share the finished layout with your party or guild.</p>
+        </div>
+        <div class="share-preview" id="share-preview">This layout is ready to share.</div>
+      </section>
+    </section>
+
+    <footer>Keybinds MVP <span>•</span> Built for easy sharing</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
