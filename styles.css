@@ -31,22 +31,18 @@ button { font: inherit; }
 .keyboard-label, .hint { display: none; }
 /* The supplied in-game panel is the geometry reference. Interactive buttons sit on top of it. */
 .keyboard { display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); grid-template-rows: 48px 44px 44px 44px 44px 45px; gap: 5px; width: 875px; height: 302px; min-width: 875px; padding: 0; background: url('assets/keyboard-reference.png') center / 100% 100% no-repeat; }
-.key { position: relative; min-height: 0; padding: 5px 3px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #a33c48; cursor: pointer; box-shadow: none; transition: filter .12s, transform .12s; }
-.key:hover { border-color: #39a8d5; background: #ffffff26; filter: none; transform: translateY(-1px); }
+.key { position: relative; min-height: 0; padding: 0; border: 0; border-radius: 4px; background: transparent; color: transparent; cursor: pointer; box-shadow: none; transition: none; }
+/* The reference image owns the visible key caps, spacing, labels, and red bindings. */
+.key:hover, .key.assigned, .key.special { border: 0; background: transparent; box-shadow: none; filter: none; transform: none; }
 .key.dragging { opacity: .45; }
 .key.drag-target { outline: 2px solid #e33642; outline-offset: 1px; }
-.key.special { background: transparent; }
-.key.assigned { border-color: #9f303b; background: #c54b5840; color: #a33c48; box-shadow: inset 0 0 0 1px #ffb1b580; }
-.key.assigned .key-name, .key.assigned .key-label { color: #a33c48; text-shadow: 0 1px #fff8; }
 .key.wide-2 { grid-column: span 2; }
 .key.wide-3 { grid-column: span 3; }
 .key.wide-5 { grid-column: span 5; }
 .key.blank { visibility: hidden; pointer-events: none; }
-.navigation-key { position: absolute; display: grid; place-items: center; width: 42px; height: 44px; padding: 0; }
-.navigation-key .key-name { font-size: 14px; text-align: center; }
-.key-name { display: block; color: #2d9fc7; font-size: 10px; font-weight: bold; text-align: center; }
-.key-label { display: block; margin-top: 7px; overflow: hidden; color: #a33c48; font-size: 9px; font-weight: bold; line-height: 1.1; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
-.key:not(.has-binding) .key-label { color: transparent; }
+.navigation-key { position: absolute; display: block; width: 42px; height: 44px; padding: 0; }
+.key-name, .key-label { visibility: hidden; }
+
 
 .slot-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; margin-top: 10px; padding: 0 1px; }
 .slot-grid::before { content: ''; display: block; grid-column: 1 / -1; height: 1px; }
