@@ -39,12 +39,22 @@ function loadLayout() {
 function render() {
   keyboard.replaceChildren();
   let bindingIndex = 0;
-  rows.forEach(row => row.forEach(([key, originalLabel, classes, span]) => {
+  const positions = [
+    [1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 14, 15, 16],
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+    [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+    [1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17],
+    [1, 3, 4, 6, 11, 18],
+  ];
+  rows.forEach((row, rowIndex) => row.forEach(([key, originalLabel, classes, span], itemIndex) => {
     const binding = bindings[bindingIndex++] || { key, label: originalLabel };
     const button = document.createElement('button');
     button.type = 'button';
     const index = bindingIndex - 1;
     button.className = `key ${classes}`;
+    button.style.gridColumn = `${positions[rowIndex][itemIndex]} / span ${span}`;
+    button.style.gridRow = String(rowIndex + 1);
     button.dataset.index = index;
     button.draggable = true;
     button.innerHTML = `<span class="key-name">${escapeHtml(key)}</span><span class="key-label">${escapeHtml(binding.label || '')}</span>`;
@@ -80,6 +90,19 @@ function render() {
     });
     keyboard.append(button);
   }));
+  [
+    ['Ins', 17, 2], ['Hm', 18, 2], ['Pup', 19, 2],
+    ['Del', 17, 3], ['End', 18, 3], ['Pdn', 19, 3],
+    ['↑', 18, 4], ['←', 17, 5], ['↓', 18, 5], ['→', 19, 5],
+  ].forEach(([label, column, row]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'key special navigation-key';
+    button.style.gridColumn = String(column);
+    button.style.gridRow = String(row);
+    button.innerHTML = `<span class="key-name">${label}</span>`;
+    keyboard.append(button);
+  });
   localStorage.setItem(STORAGE_KEY, JSON.stringify(bindings));
   status.textContent = new URLSearchParams(location.search).has('layout') ? 'Shared layout' : 'Default layout';
 }
