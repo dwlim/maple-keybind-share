@@ -43,11 +43,41 @@ function render() {
     const binding = bindings[bindingIndex++] || { key, label: originalLabel };
     const button = document.createElement('button');
     button.type = 'button';
+    const index = bindingIndex - 1;
     button.className = `key ${classes}`;
-    button.dataset.index = bindingIndex - 1;
+    button.dataset.index = index;
+    button.draggable = true;
     button.innerHTML = `<span class="key-name">${escapeHtml(key)}</span><span class="key-label">${escapeHtml(binding.label || '')}</span>`;
-    if (binding.label) button.classList.add('has-binding');
-    button.addEventListener('click', () => editBinding(button.dataset.index));
+    if (binding.label) button.classList.add('has-binding', 'assigned');
+    button.addEventListener('click', () => {
+      if (button.dataset.wasDragged === 'true') {
+        button.dataset.wasDragged = 'false';
+        return;
+      }
+      editBinding(index);
+    });
+    button.addEventListener('dragstart', event => {
+      button.dataset.wasDragged = 'true';
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', String(index));
+      button.classList.add('dragging');
+    });
+    button.addEventListener('dragend', () => button.classList.remove('dragging'));
+    button.addEventListener('dragover', event => {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      button.classList.add('drag-target');
+    });
+    button.addEventListener('dragleave', () => button.classList.remove('drag-target'));
+    button.addEventListener('drop', event => {
+      event.preventDefault();
+      button.classList.remove('drag-target');
+      const sourceIndex = Number(event.dataTransfer.getData('text/plain'));
+      if (!Number.isInteger(sourceIndex) || sourceIndex === index) return;
+      [bindings[sourceIndex].label, bindings[index].label] = [bindings[index].label, bindings[sourceIndex].label];
+      preview.textContent = 'Binding moved. Your layout is saved automatically.';
+      render();
+    });
     keyboard.append(button);
   }));
   localStorage.setItem(STORAGE_KEY, JSON.stringify(bindings));
