@@ -91,15 +91,15 @@ function render() {
     keyboard.append(button);
   }));
   [
-    ['Ins', 17, 2], ['Hm', 18, 2], ['Pup', 19, 2],
-    ['Del', 17, 3], ['End', 18, 3], ['Pdn', 19, 3],
-    ['↑', 18, 4], ['←', 17, 5], ['↓', 18, 5], ['→', 19, 5],
-  ].forEach(([label, column, row]) => {
+    ['Ins', 614, 2], ['Hm', 658, 2], ['Pup', 702, 2],
+    ['Del', 614, 50], ['End', 658, 50], ['Pdn', 702, 50],
+    ['↑', 658, 171], ['←', 614, 220], ['↓', 658, 220], ['→', 702, 220],
+  ].forEach(([label, left, top]) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'key special navigation-key';
-    button.style.gridColumn = String(column);
-    button.style.gridRow = String(row);
+    button.style.left = `${left}px`;
+    button.style.top = `${top}px`;
     button.innerHTML = `<span class="key-name">${label}</span>`;
     keyboard.append(button);
   });
