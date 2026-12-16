@@ -30,15 +30,13 @@ button { font: inherit; }
 .keyboard-card { overflow-x: auto; padding: 10px; border: 1px solid #8299a7; border-radius: 5px; background: linear-gradient(135deg, #627d8d, #819aa8); box-shadow: inset 0 1px #e8f1f5; }
 .keyboard-label, .hint { display: none; }
 /* The supplied in-game panel is the geometry reference. Interactive buttons sit on top of it. */
-.keyboard { display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); grid-template-rows: 48px 44px 44px 44px 44px 45px; gap: 5px; width: 875px; height: 302px; min-width: 875px; padding: 0; background: url('assets/keyboard-reference.png') center / 100% 100% no-repeat; }
-.key { position: relative; min-height: 0; padding: 0; border: 0; border-radius: 4px; background: transparent; color: transparent; cursor: pointer; box-shadow: none; transition: none; }
-/* The reference image owns the visible key caps, spacing, labels, and red bindings. */
-.key:hover, .key.assigned, .key.special { border: 0; background: transparent; box-shadow: none; filter: none; transform: none; }
-.key.dragging { opacity: .45; }
+.keyboard { position: relative; display: block; width: 875px; height: 302px; min-width: 875px; padding: 0; background: url('assets/keyboard-reference.png') center / 100% 100% no-repeat; }
+.key { position: absolute; min-height: 0; padding: 0; border: 1px solid transparent; border-radius: 4px; background: transparent; color: transparent; cursor: grab; box-shadow: none; transition: background .12s, border-color .12s; }
+/* Pixel-positioned hitboxes align with the visible keycaps in the reference image. */
+.key:hover { border-color: #39a8d5; background: #ffffff26; }
+.key.assigned { border-color: #9f303b; background: #c54b5840; }
+.key.dragging { opacity: .45; cursor: grabbing; }
 .key.drag-target { outline: 2px solid #e33642; outline-offset: 1px; }
-.key.wide-2 { grid-column: span 2; }
-.key.wide-3 { grid-column: span 3; }
-.key.wide-5 { grid-column: span 5; }
 .key.blank { visibility: hidden; pointer-events: none; }
 .navigation-key { position: absolute; display: block; width: 42px; height: 44px; padding: 0; }
 .key-name, .key-label { visibility: hidden; }

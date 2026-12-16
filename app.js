@@ -39,13 +39,14 @@ function loadLayout() {
 function render() {
   keyboard.replaceChildren();
   let bindingIndex = 0;
-  const positions = [
-    [1, 3, 4, 5, 6, 8, 9, 10, 11, 13, 14, 15, 16],
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
-    [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-    [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
-    [1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17],
-    [1, 3, 4, 6, 11, 18],
+  // Pixel geometry follows assets/keyboard-reference.png instead of equal CSS columns.
+  const keyGeometry = [
+    { y: 2, h: 42, x: [3, 72, 111, 150, 189, 240, 279, 318, 357, 407, 446, 485, 524], w: 38 },
+    { y: 46, h: 38, x: [3, 44, 83, 122, 161, 200, 239, 278, 317, 356, 395, 434, 473, 512], w: 36 },
+    { y: 88, h: 38, x: [3, 83, 122, 161, 200, 239, 278, 317, 356, 395, 434, 473, 512, 551], w: 36 },
+    { y: 130, h: 38, x: [3, 83, 122, 161, 200, 239, 278, 317, 356, 395, 434, 473, 512], w: 36 },
+    { y: 172, h: 38, x: [3, 122, 161, 200, 239, 278, 317, 356, 395, 434, 473, 512], w: 36 },
+    { y: 214, h: 42, x: [3, 83, 122, 200, 410, 529], w: 38 },
   ];
   rows.forEach((row, rowIndex) => row.forEach(([key, originalLabel, classes, span], itemIndex) => {
     const binding = bindings[bindingIndex++] || { key, label: originalLabel };
@@ -53,8 +54,21 @@ function render() {
     button.type = 'button';
     const index = bindingIndex - 1;
     button.className = `key ${classes}`;
-    button.style.gridColumn = `${positions[rowIndex][itemIndex]} / span ${span}`;
-    button.style.gridRow = String(rowIndex + 1);
+    const geometry = keyGeometry[rowIndex];
+    const left = geometry.x[itemIndex];
+    const widths = [
+      [40, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38],
+      [38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 78],
+      [78, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38],
+      [78, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 78, 78],
+      [116, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 78],
+      [78, 38, 78, 205, 78, 61],
+    ];
+    const width = widths[rowIndex][itemIndex] || geometry.w;
+    button.style.left = `${left}px`;
+    button.style.top = `${geometry.y}px`;
+    button.style.width = `${width}px`;
+    button.style.height = `${geometry.h}px`;
     button.dataset.index = index;
     button.draggable = true;
     button.innerHTML = `<span class="key-name">${escapeHtml(key)}</span><span class="key-label">${escapeHtml(binding.label || '')}</span>`;
