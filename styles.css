@@ -40,7 +40,7 @@ button { font: inherit; }
 .key.blank { visibility: hidden; pointer-events: none; }
 .navigation-key { position: absolute; display: block; width: 42px; height: 44px; padding: 0; }
 .key-name { visibility: hidden; }
-.key-label { position: absolute; top: 50%; right: 3px; left: 3px; overflow: hidden; padding: 1px 2px; transform: translateY(-50%); color: #a33c48; font-size: 9px; font-weight: bold; line-height: 11px; text-align: center; text-overflow: ellipsis; text-shadow: 0 1px #fff; white-space: nowrap; visibility: hidden; }
+.key-label { position: absolute; top: 50%; right: 3px; left: 3px; display: grid; place-items: center; min-height: 16px; max-height: 28px; overflow: hidden; padding: 1px 2px; transform: translateY(-50%); border: 1px solid #a33c48; border-radius: 2px; background: #fff8f8; color: #8f2635; font-size: 10px; font-weight: bold; line-height: 10px; text-align: center; text-shadow: none; white-space: normal; visibility: hidden; }
 .key.assigned .key-label { visibility: visible; }
 
 
