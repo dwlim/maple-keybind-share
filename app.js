@@ -54,6 +54,8 @@ function render() {
     button.type = 'button';
     const index = bindingIndex - 1;
     button.className = `key ${classes}`;
+    button.title = binding.label ? `${key}: ${binding.label}` : key;
+    button.setAttribute('aria-label', binding.label ? `${key}: ${binding.label}` : key);
     const geometry = keyGeometry[rowIndex];
     const left = geometry.x[itemIndex];
     const width = geometry.widths[itemIndex];

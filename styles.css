@@ -39,7 +39,9 @@ button { font: inherit; }
 .key.drag-target { outline: 2px solid #e33642; outline-offset: 1px; }
 .key.blank { visibility: hidden; pointer-events: none; }
 .navigation-key { position: absolute; display: block; width: 42px; height: 44px; padding: 0; }
-.key-name, .key-label { visibility: hidden; }
+.key-name { visibility: hidden; }
+.key-label { position: absolute; right: 2px; bottom: 2px; left: 2px; overflow: hidden; color: #8f2635; font-size: 8px; font-weight: bold; line-height: 10px; text-align: center; text-overflow: ellipsis; text-shadow: 0 1px #fff; white-space: nowrap; visibility: hidden; }
+.key.assigned .key-label { visibility: visible; }
 
 
 .slot-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; margin-top: 10px; padding: 0 1px; }
